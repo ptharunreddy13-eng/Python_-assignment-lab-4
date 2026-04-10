@@ -1,204 +1,134 @@
-//Q1:// BUBBLE SORT – STUDENT MARKS
-#include <stdio.h>
-void bubbleSort() {
-    int n, i, j, temp;
 
-    printf("\n--- Q1: Bubble Sort ---\n");
-    printf("Enter number of students: ");
-    scanf("%d", &n);
+# Q1: STACK CLASS (LIFO - Last In First Out)
 
-    int arr[n];
-    printf("Enter marks:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+class Stack:
+    def __init__(self):
+        self.items = []   # list to store elements
 
-    for(i = 0; i < n-1; i++) {
-        for(j = 0; j < n-i-1; j++) {
-            if(arr[j] > arr[j+1]) {
-                temp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = temp;
-            }
-        }
-    }
+    # Push: insert item
+    def push(self, item):
+        self.items.append(item)
 
-    printf("Sorted Marks:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-}
+    # Pop: remove last inserted item
+    def pop(self):
+        if not self.items:
+            return "Stack is empty"
+        return self.items.pop()
 
-// Q2: SELECTION SORT – PRODUCT PRICES
-   void selectionSort() {
-    int n, i, j, min, temp;
+    # Peek: view top element
+    def peek(self):
+        if not self.items:
+            return "Stack is empty"
+        return self.items[-1]
 
-    printf("\n\n--- Q2: Selection Sort ---\n");
-    printf("Enter number of products: ");
-    scanf("%d", &n);
-
-    int arr[n];
-    printf("Enter prices:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    for(i = 0; i < n-1; i++) {
-        min = i;
-        for(j = i+1; j < n; j++) {
-            if(arr[j] < arr[min])
-                min = j;
-        }
-        temp = arr[i];
-        arr[i] = arr[min];
-        arr[min] = temp;
-    }
-
-    printf("Sorted Prices:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-}
-
-// Q3: INSERTION SORT – EMPLOYEE AGES
-
-void insertionSort() {
-    int n, i, j, key;
-
-    printf("\n\n--- Q3: Insertion Sort ---\n");
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    int arr[n];
-    printf("Enter numbers:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    for(i = 1; i < n; i++) {
-        key = arr[i];
-        j = i - 1;
-
-        while(j >= 0 && arr[j] > key) {
-            arr[j+1] = arr[j];
-            j--;
-        }
-        arr[j+1] = key;
-    }
-
-    printf("Sorted List:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-}
+    # Size: number of elements
+    def size(self):
+        return len(self.items)
 
 
-// Q4: QUICK SORT – ROLL NUMBERS
-void quickSortFunc(int arr[], int low, int high) {
-    int i = low, j = high;
-    int pivot = arr[(low + high)/2];
-    int temp;
+# Example
+print("---- Q1 Stack ----")
+s = Stack()
+s.push(10)
+s.push(20)
+s.push(30)
+print("Stack size:", s.size())
+print("Top element:", s.peek())
+print("Popped:", s.pop())
+print("Stack after pop:", s.items)
 
-    while(i <= j) {
-        while(arr[i] < pivot) i++;
-        while(arr[j] > pivot) j--;
 
-        if(i <= j) {
-            temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
-            i++; j--;
-        }
-    }
+# Q2: GET RANGE (without max and min)
 
-    if(low < j)
-        quickSortFunc(arr, low, j);
-    if(i < high)
-        quickSortFunc(arr, i, high);
-}
+def get_range(*nums):
+    max_val = nums[0]
+    min_val = nums[0]
 
-void quickSort() {
-    int n, i;
+    for num in nums:
+        if num > max_val:
+            max_val = num
+        if num < min_val:
+            min_val = num
 
-    printf("\n\n--- Q4: Quick Sort ---\n");
-    printf("Enter number of roll numbers: ");
-    scanf("%d", &n);
+    return max_val - min_val
 
-    int arr[n];
-    printf("Enter roll numbers:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
 
-    quickSortFunc(arr, 0, n-1);
-
-    printf("Sorted Roll Numbers:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-}
-
-// Q5: MERGE SORT – ROLL NUMBERS
-  void merge(int arr[], int l, int m, int r) {
-    int i, j, k;
-    int n1 = m - l + 1;
-    int n2 = r - m;
-
-    int L[n1], R[n2];
-
-    for(i = 0; i < n1; i++)
-        L[i] = arr[l + i];
-    for(j = 0; j < n2; j++)
-        R[j] = arr[m + 1 + j];
-
-    i = 0; j = 0; k = l;
-
-    while(i < n1 && j < n2) {
-        if(L[i] <= R[j])
-            arr[k++] = L[i++];
-        else
-            arr[k++] = R[j++];
-    }
-
-    while(i < n1)
-        arr[k++] = L[i++];
-
-    while(j < n2)
-        arr[k++] = R[j++];
-}
-
-void mergeSortFunc(int arr[], int l, int r) {
-    if(l < r) {
-        int m = (l + r) / 2;
-
-        mergeSortFunc(arr, l, m);
-        mergeSortFunc(arr, m+1, r);
-        merge(arr, l, m, r);
-    }
-}
-
-void mergeSort() {
-    int n, i;
-
-    printf("\n\n--- Q5: Merge Sort ---\n");
-    printf("Enter number of roll numbers: ");
-    scanf("%d", &n);
-
-    int arr[n];
-    printf("Enter roll numbers:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    mergeSortFunc(arr, 0, n-1);
-
-    printf("Sorted Roll Numbers:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-}
+# Example
+print("\n---- Q2 Get Range ----")
+print(get_range(1.0, 2.9, 3.0, 4.5, 5.0))  # Output: 4.0
 
 
 
+# Q3: HAPPY NUMBER
 
-//MAIN FUNCTION
-    int main() {
-    bubbleSort();
-    selectionSort();
-    insertionSort();
-    quickSort();
-    mergeSort();
+def is_happy(n):
+    seen = set()
 
-    return 0;
-}
+    while n != 1 and n not in seen:
+        seen.add(n)
+        n = sum(int(digit)**2 for digit in str(n))
 
+    return n == 1
+
+
+# Example
+print("\n---- Q3 Happy Number ----")
+print("13:", is_happy(13))  # True
+print("12:", is_happy(12))  # False
+
+
+# Q4: REDUCE FRACTION
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def reduce_fraction(num, den):
+    g = gcd(num, den)
+    return (num // g, den // g)
+
+
+# Example
+print("\n---- Q4 Reduce Fraction ----")
+print(reduce_fraction(10, 50))  # (1, 5)
+print(reduce_fraction(1, 2))    # (1, 2)
+
+
+
+# Q5: PERFECT SQUARES FROM LIST
+def perfect_square(lst):
+    result = []
+
+    for num in lst:
+        if int(num**0.5)**2 == num:
+            result.append(num)
+
+    return result
+
+
+# Example
+print("\n---- Q5 Perfect Squares ----")
+print(perfect_square([1, 25, 39, 36, 45, 74]))  # [1, 25, 36]
+
+
+# Q6: INSERT INTO SORTED LIST
+def insert_in_sorted(x, lst):
+    result = []
+    inserted = False
+
+    for num in lst:
+        if not inserted and x < num:
+            result.append(x)
+            inserted = True
+        result.append(num)
+
+    if not inserted:
+        result.append(x)
+
+    return result
+
+
+# Example
+print("\n---- Q6 Insert in Sorted ----")
+print(insert_in_sorted(4, [1, 3, 9]))   # [1, 3, 4, 9]
+print(insert_in_sorted(10, [1, 3, 9]))  # [1, 3, 9, 10]
